@@ -1,0 +1,30 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+
+# --- Secrets ---
+.env
+backend/.env
+frontend/.env
+frontend/.env.local
+
+# --- Runtime data ---
+backend/uploads/
+backend/vectorstore/
+*.log
+
+# --- Node / Vite ---
+node_modules/
+frontend/dist/
+.vite/
+
+# --- Editor / OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

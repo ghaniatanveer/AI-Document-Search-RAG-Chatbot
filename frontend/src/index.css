@@ -1,0 +1,118 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
+    Roboto, sans-serif;
+  color: #e2e8f0;
+  background-color: #070b14;
+  /* Subtle layered radial glows for a premium dark backdrop. */
+  background-image:
+    radial-gradient(60rem 60rem at 85% -10%, rgba(99, 102, 241, 0.16), transparent 60%),
+    radial-gradient(50rem 50rem at 0% 110%, rgba(139, 92, 246, 0.12), transparent 55%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom slim scrollbar for the dark theme. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #334155 transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 9999px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* Markdown content styling for chat answers (dark). */
+.markdown {
+  line-height: 1.65;
+}
+.markdown > * {
+  margin: 0 0 0.6rem;
+}
+.markdown > *:last-child {
+  margin-bottom: 0;
+}
+.markdown h1,
+.markdown h2,
+.markdown h3 {
+  font-weight: 700;
+  line-height: 1.3;
+  color: #f1f5f9;
+  margin-top: 0.4rem;
+}
+.markdown h2 {
+  font-size: 1.05rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+  padding-bottom: 0.25rem;
+}
+.markdown ul {
+  list-style: disc;
+  padding-left: 1.3rem;
+}
+.markdown ol {
+  list-style: decimal;
+  padding-left: 1.3rem;
+}
+.markdown li {
+  margin: 0.15rem 0;
+}
+.markdown a {
+  color: #a5b4fc;
+  text-decoration: underline;
+}
+.markdown strong {
+  color: #f8fafc;
+  font-weight: 600;
+}
+.markdown code {
+  background: rgba(99, 102, 241, 0.15);
+  color: #c7d2fe;
+  padding: 0.1rem 0.35rem;
+  border-radius: 0.3rem;
+  font-size: 0.85em;
+}
+.markdown pre {
+  background: #0b1120;
+  border: 1px solid #1f2a44;
+  color: #e2e8f0;
+  padding: 0.85rem;
+  border-radius: 0.6rem;
+  overflow-x: auto;
+}
+.markdown pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
+.markdown blockquote {
+  border-left: 3px solid #6366f1;
+  padding-left: 0.75rem;
+  color: #94a3b8;
+}
+
+/* Gradient text helper. */
+.text-gradient {
+  background: linear-gradient(90deg, #818cf8, #c084fc 60%, #f0abfc);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}

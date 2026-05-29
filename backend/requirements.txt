@@ -1,0 +1,27 @@
+# --- Web framework ---
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+python-multipart==0.0.20
+
+# --- Settings / validation ---
+pydantic==2.10.4
+pydantic-settings==2.7.1
+
+# --- LLM / RAG ---
+langchain==0.3.14
+langchain-core==0.3.29
+langchain-community==0.3.14
+langchain-openai==0.2.14
+openai==1.59.6
+
+# --- Google Gemini provider (free tier) ---
+langchain-google-genai==2.0.8
+
+# --- Vector store (local) ---
+faiss-cpu==1.9.0.post1
+
+# --- PDF parsing ---
+pypdf==5.1.0
+
+# NOTE: Pinecone (production backend) is optional and installed separately to
+# avoid dependency conflicts. To use it: pip install -r requirements-pinecone.txt

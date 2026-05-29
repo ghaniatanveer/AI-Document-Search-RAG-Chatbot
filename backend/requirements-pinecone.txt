@@ -1,0 +1,5 @@
+# Optional Pinecone dependencies for the production vector backend.
+# Install on top of requirements.txt when VECTOR_BACKEND=pinecone:
+#   pip install -r requirements.txt -r requirements-pinecone.txt
+langchain-pinecone==0.2.2
+pinecone==5.4.2

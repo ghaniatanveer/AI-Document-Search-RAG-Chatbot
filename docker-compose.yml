@@ -1,0 +1,35 @@
+# Docker Compose for the AI PDF RAG Chatbot.
+#   1. Copy backend/.env.example to backend/.env and set OPENAI_API_KEY.
+#   2. docker compose up --build
+#   3. Open http://localhost:3000
+services:
+  backend:
+    build:
+      context: ./backend
+    container_name: rag-backend
+    env_file:
+      - ./backend/.env
+    environment:
+      # Allow the nginx-served frontend origin through CORS.
+      CORS_ORIGINS: "http://localhost:3000,http://localhost,http://localhost:5173"
+    ports:
+      - "8000:8000"
+    volumes:
+      # Persist uploaded PDFs and FAISS indexes across restarts.
+      - backend_uploads:/app/uploads
+      - backend_vectorstore:/app/vectorstore
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: rag-frontend
+    depends_on:
+      - backend
+    ports:
+      - "3000:80"
+    restart: unless-stopped
+
+volumes:
+  backend_uploads:
+  backend_vectorstore:
